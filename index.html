@@ -403,40 +403,6 @@
       background-color: var(--md-surface);
     }
 
-    .category-pills {
-      display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      padding-bottom: 4px;
-      scrollbar-width: none;
-    }
-
-    .category-pills::-webkit-scrollbar {
-      display: none;
-    }
-
-    .cat-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      white-space: nowrap;
-      padding: 8px 14px;
-      border-radius: 999px;
-      background-color: var(--md-surface-3);
-      color: var(--md-text);
-      font-size: 13px;
-      font-weight: 500;
-      border: 1px solid transparent;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-
-    .cat-pill.active {
-      background-color: var(--md-primary-container);
-      color: var(--md-on-primary-container);
-      border-color: var(--md-primary);
-    }
-
     .service-info-box {
       background-color: var(--md-surface-2);
       border: 1px solid var(--md-divider);
@@ -1118,9 +1084,8 @@
           </div>
 
           <div class="form-group">
-            <label class="form-label">Category</label>
-            <div class="category-pills" id="categoryPills"></div>
-            <button type="button" id="categoryTrigger" class="custom-select-trigger" style="margin-top: 4px;">
+            <label class="form-label" for="categoryTrigger">Category</label>
+            <button type="button" id="categoryTrigger" class="custom-select-trigger">
               <span class="custom-select-text placeholder" id="categoryTriggerText">Loading categories...</span>
               <span class="material-symbols-rounded" style="color: var(--md-muted);">expand_more</span>
             </button>
@@ -1406,7 +1371,7 @@
     const SHEET_ID = "1nMiCCEh4BPV2AqPzETIepSGn5al7FjQ4cRuEsOeva2A";
     const SHEET_CSV_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv`;
     const WHATSAPP_NUMBER = "919034165729";
-    const AUTO_LOGOUT_CHECK_INTERVAL_MS = 5000; // Check Google Sheet every 5 seconds
+    const AUTO_SYNC_INTERVAL_MS = 2000; // Auto-sync Google Sheet every 2 seconds
 
     /* Application State */
     const state = {
@@ -1419,11 +1384,11 @@
       selectedCategory: "",
       selectedService: null,
       orderLink: "",
-      isCheckingLogin: false
+      isSyncing: false
     };
 
     const LOGIN_STORAGE_KEY = "dj_smm_login_id";
-    let loginMonitorTimer = null;
+    let autoSyncTimer = null;
 
     /* ==========================================================================
        DOM ELEMENTS
@@ -1442,7 +1407,6 @@
       statusDot: document.getElementById("statusDot"),
       statusText: document.getElementById("statusText"),
       announcementsList: document.getElementById("announcementsList"),
-      categoryPills: document.getElementById("categoryPills"),
       categorySelect: document.getElementById("categorySelect"),
       categoryTrigger: document.getElementById("categoryTrigger"),
       categoryTriggerText: document.getElementById("categoryTriggerText"),
@@ -1606,9 +1570,14 @@
     /* ==========================================================================
        FETCH & PROCESS GOOGLE SHEET DATA
        ========================================================================== */
-    async function loadSheetData() {
-      els.statusDot.classList.add("loading");
-      els.statusText.textContent = "Syncing latest services from Google Sheet...";
+    async function loadSheetData(isSilent = false) {
+      if (state.isSyncing) return;
+      state.isSyncing = true;
+
+      if (!isSilent) {
+        els.statusDot.classList.add("loading");
+        els.statusText.textContent = "Syncing latest services from Google Sheet...";
+      }
 
       try {
         const res = await fetch(`${SHEET_CSV_URL}&t=${Date.now()}`, { cache: "no-store" });
@@ -1665,6 +1634,13 @@
           }
         }
 
+        const prevCat = state.selectedCategory;
+        const prevSrvName = state.selectedService ? state.selectedService.service : "";
+        const dataChanged =
+          JSON.stringify(state.services) !== JSON.stringify(services) ||
+          JSON.stringify(state.announcements) !== JSON.stringify(announcements) ||
+          state.qrCodeUrl !== qrUrl;
+
         state.services = services;
         state.categories = Array.from(categorySet);
         state.qrCodeUrl = qrUrl;
@@ -1673,9 +1649,25 @@
 
         checkAutoLogout();
 
-        renderCategories();
-        renderAnnouncements();
-        updateQRImage();
+        if (!isSilent || dataChanged) {
+          renderCategories();
+          if (prevCat && state.categories.includes(prevCat)) {
+            selectCategory(prevCat);
+            if (prevSrvName) {
+              const filtered = state.services.filter((s) => s.category === prevCat);
+              const foundIdx = filtered.findIndex((s) => s.service === prevSrvName);
+              if (foundIdx >= 0) {
+                els.serviceSelect.value = String(foundIdx);
+                els.serviceSelect.dispatchEvent(new Event("change"));
+              }
+            }
+          } else if (prevCat && !state.categories.includes(prevCat)) {
+            // Reset selection cleanly if the selected category was removed from Sheet
+            selectCategory("");
+          }
+          renderAnnouncements();
+          updateQRImage();
+        }
 
         els.statusDot.classList.remove("loading");
         els.statusText.textContent = `Live • ${services.length} services loaded`;
@@ -1683,63 +1675,30 @@
           els.loginStatusText.textContent = "Ready • Verified with Founder";
         }
       } catch (err) {
-        console.error(err);
-        els.statusDot.classList.remove("loading");
-        els.statusText.textContent = "Offline or sheet access restricted. Tap Sync.";
-        if (els.loginStatusText) {
-          els.loginStatusText.textContent = "Unable to connect to Google Sheet.";
+        if (!isSilent) {
+          console.error(err);
+          els.statusDot.classList.remove("loading");
+          els.statusText.textContent = "Offline or sheet access restricted. Tap Sync.";
+          if (els.loginStatusText) {
+            els.loginStatusText.textContent = "Unable to connect to Google Sheet.";
+          }
+          showToast("Could not sync Google Sheet. Check sheet sharing.");
         }
-        showToast("Could not sync Google Sheet. Check sheet sharing.");
+      } finally {
+        state.isSyncing = false;
       }
     }
 
     /* ==========================================================================
-       REAL-TIME BACKGROUND LOGIN ID CHECK (AUTO LOGOUT)
+       REAL-TIME AUTO SYNC (EVERY 2 SECONDS)
        ========================================================================== */
-    async function verifyLoginIdSilently() {
-      if (state.isCheckingLogin) return;
-      let savedId = "";
-      try {
-        savedId = localStorage.getItem(LOGIN_STORAGE_KEY) || "";
-      } catch (e) {}
-
-      // Only run silent check if a user is currently logged in
-      if (!savedId) return;
-
-      state.isCheckingLogin = true;
-      try {
-        const res = await fetch(`${SHEET_CSV_URL}&t=${Date.now()}`, { cache: "no-store" });
-        if (!res.ok) return;
-        const csvText = await res.text();
-        const rows = parseCSV(csvText);
-        if (rows.length < 2) return;
-
-        const headers = rows[0];
-        const colLogin = findCol(headers, ["loginid", "login", "userid", "password", "accessid"]);
-        if (colLogin < 0) return;
-
-        const loginIdSet = new Set();
-        for (let i = 1; i < rows.length; i++) {
-          const loginCell = (rows[i][colLogin] || "").trim();
-          if (loginCell) loginIdSet.add(loginCell);
-        }
-
-        state.validLoginIds = Array.from(loginIdSet);
-        checkAutoLogout();
-      } catch (err) {
-        // Ignore silent network glitches so user isn't kicked out offline
-      } finally {
-        state.isCheckingLogin = false;
-      }
-    }
-
-    function startLoginMonitor() {
-      if (loginMonitorTimer) clearInterval(loginMonitorTimer);
-      loginMonitorTimer = setInterval(() => {
+    function startAutoSync() {
+      if (autoSyncTimer) clearInterval(autoSyncTimer);
+      autoSyncTimer = setInterval(() => {
         if (!document.hidden) {
-          verifyLoginIdSilently();
+          loadSheetData(true);
         }
-      }, AUTO_LOGOUT_CHECK_INTERVAL_MS);
+      }, AUTO_SYNC_INTERVAL_MS);
     }
 
     /* ==========================================================================
@@ -1774,7 +1733,10 @@
 
       if (!savedId) {
         state.currentLoginId = "";
-        showLoginScreen();
+        els.loginOverlay.classList.remove("hidden");
+        if (els.loggedInIdDisplay) {
+          els.loggedInIdDisplay.textContent = "Not logged in";
+        }
         return;
       }
 
@@ -1839,7 +1801,6 @@
        ========================================================================== */
     function renderCategories() {
       els.categorySelect.innerHTML = `<option value="">-- Select Category --</option>`;
-      els.categoryPills.innerHTML = "";
 
       if (state.categories.length === 0) {
         els.categorySelect.innerHTML = `<option value="">No categories found</option>`;
@@ -1858,13 +1819,6 @@
         opt.value = cat;
         opt.textContent = cat;
         els.categorySelect.appendChild(opt);
-
-        const pill = document.createElement("button");
-        pill.type = "button";
-        pill.className = "cat-pill";
-        pill.textContent = cat;
-        pill.addEventListener("click", () => selectCategory(cat));
-        els.categoryPills.appendChild(pill);
       });
     }
 
@@ -1881,10 +1835,6 @@
         els.categoryTriggerText.textContent = "-- Select Category --";
         els.categoryTriggerText.classList.add("placeholder");
       }
-
-      document.querySelectorAll(".cat-pill").forEach((p) => {
-        p.classList.toggle("active", p.textContent === cat);
-      });
 
       const filtered = state.services.filter((s) => s.category === cat);
       els.serviceSelect.innerHTML = `<option value="">-- Select Order Service --</option>`;
@@ -2135,14 +2085,14 @@
 
     /* Instant check when user switches back to this tab/app */
     document.addEventListener("visibilitychange", () => {
-      if (!document.hidden) verifyLoginIdSilently();
+      if (!document.hidden) loadSheetData(true);
     });
-    window.addEventListener("focus", verifyLoginIdSilently);
+    window.addEventListener("focus", () => loadSheetData(true));
 
     /* Initialize App */
     initTheme();
-    loadSheetData();
-    startLoginMonitor();
+    loadSheetData(false);
+    startAutoSync();
   </script>
 </body>
 </html>
