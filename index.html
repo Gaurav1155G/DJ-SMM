@@ -1,0 +1,2148 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>DJ SMM — Instant Social Media Panel</title>
+
+  <!-- Google Material Symbols & Fonts (Google Sans / Roboto) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet" />
+
+  <style>
+    /* ==========================================================================
+       GOOGLE MATERIAL DESIGN 3 (MATERIAL YOU) DESIGN TOKENS
+       ========================================================================== */
+    :root {
+      /* Light Mode Tokens */
+      --md-bg: #f0f4f9;
+      --md-surface: #ffffff;
+      --md-surface-2: #f8fafd;
+      --md-surface-3: #e9eef6;
+      --md-primary: #0b57d0;
+      --md-primary-container: #d3e3fd;
+      --md-on-primary-container: #041e49;
+      --md-secondary-container: #c2e7ff;
+      --md-on-secondary-container: #001d35;
+      --md-text: #1f1f1f;
+      --md-muted: #444746;
+      --md-divider: #e0e3e7;
+      --md-whatsapp: #146c2e;
+      --md-whatsapp-text: #ffffff;
+      --md-verified: #0095F6;
+      --md-error: #b3261e;
+      --md-error-container: #f9dedc;
+      --md-shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.06), 0 1px 2px rgba(0, 0, 0, 0.04);
+      --md-shadow-md: 0 4px 12px rgba(0, 0, 0, 0.08), 0 2px 4px rgba(0, 0, 0, 0.04);
+      --md-shadow-lg: 0 12px 28px rgba(0, 0, 0, 0.14);
+      --font-sans: 'Google Sans', 'Roboto', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    [data-theme="dark"] {
+      /* Dark Mode Tokens */
+      --md-bg: #131314;
+      --md-surface: #1e1f20;
+      --md-surface-2: #282a2c;
+      --md-surface-3: #333537;
+      --md-primary: #a8c7fa;
+      --md-primary-container: #0842a0;
+      --md-on-primary-container: #d3e3fd;
+      --md-secondary-container: #004a77;
+      --md-on-secondary-container: #c2e7ff;
+      --md-text: #e3e3e3;
+      --md-muted: #c4c7c5;
+      --md-divider: #333537;
+      --md-whatsapp: #146c2e;
+      --md-whatsapp-text: #ffffff;
+      --md-error: #f2b8b5;
+      --md-error-container: #8c1d18;
+      --md-shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.35);
+      --md-shadow-md: 0 4px 14px rgba(0, 0, 0, 0.45);
+      --md-shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.6);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      font-family: var(--font-sans);
+      background-color: var(--md-bg);
+      color: var(--md-text);
+      line-height: 1.5;
+      min-height: 100dvh;
+      overflow-x: hidden;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    input[type="checkbox"] {
+      outline: none;
+      box-shadow: none;
+    }
+
+    .material-symbols-rounded {
+      font-variation-settings: 'FILL' 0, 'wght' 500, 'GRAD' 0, 'opsz' 24;
+      user-select: none;
+      vertical-align: middle;
+    }
+
+    .material-symbols-rounded.filled {
+      font-variation-settings: 'FILL' 1, 'wght' 500, 'GRAD' 0, 'opsz' 24;
+    }
+
+    .app-shell {
+      max-width: 480px;
+      margin: 0 auto;
+      min-height: 100dvh;
+      background-color: var(--md-bg);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      padding-top: env(safe-area-inset-top);
+      padding-bottom: calc(88px + env(safe-area-inset-bottom));
+    }
+
+    .top-bar-wrapper {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      padding: 12px 16px 8px;
+      background: linear-gradient(to bottom, var(--md-bg) 75%, transparent);
+    }
+
+    .top-app-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background-color: var(--md-surface);
+      border-radius: 999px;
+      padding: 8px 10px 8px 12px;
+      box-shadow: var(--md-shadow-sm);
+      border: 1px solid var(--md-divider);
+      gap: 10px;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-logo {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--md-primary), #38bdf8);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 14px;
+      letter-spacing: 0.5px;
+      flex-shrink: 0;
+      overflow: hidden;
+      box-shadow: 0 2px 6px rgba(11, 87, 208, 0.25);
+    }
+
+    .brand-logo img,
+    .login-brand-logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .brand-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      min-width: 0;
+    }
+
+    .brand-title {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--md-text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      line-height: 1.2;
+    }
+
+    /* Fixed Verified Badge Styling */
+    .verified-badge {
+      width: 18px;
+      height: 18px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .verified-badge.material-symbols-rounded {
+      font-size: 19px;
+      color: var(--md-verified);
+      font-variation-settings: 'FILL' 1, 'wght' 600, 'GRAD' 0, 'opsz' 24;
+    }
+
+    .tonal-chip-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      background-color: var(--md-surface-3);
+      color: var(--md-text);
+      border: none;
+      border-radius: 999px;
+      height: 34px;
+      padding: 0 12px;
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: transform 0.15s ease, background-color 0.2s ease;
+    }
+
+    .tonal-chip-btn:active {
+      transform: scale(0.95);
+    }
+
+    .tonal-chip-btn .material-symbols-rounded {
+      font-size: 18px;
+    }
+
+    .main-content {
+      flex: 1;
+      padding: 8px 16px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .page-section {
+      display: none;
+      flex-direction: column;
+      gap: 16px;
+      animation: fadeSlideUp 0.25s cubic-bezier(0.2, 0, 0, 1);
+    }
+
+    .page-section.active {
+      display: flex;
+    }
+
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .md-card {
+      background-color: var(--md-surface);
+      border-radius: 22px;
+      padding: 18px;
+      border: 1px solid var(--md-divider);
+      box-shadow: var(--md-shadow-sm);
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--md-text);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .section-subtitle {
+      font-size: 12px;
+      color: var(--md-muted);
+    }
+
+    .sync-status {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--md-muted);
+      padding: 8px 14px;
+      border-radius: 999px;
+      background-color: var(--md-surface-2);
+      border: 1px solid var(--md-divider);
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: var(--md-whatsapp);
+      flex-shrink: 0;
+    }
+
+    .status-dot.loading {
+      background-color: #f59e0b;
+      animation: pulse 1.2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.4; }
+    }
+
+    .announcement-card {
+      background: linear-gradient(145deg, var(--md-primary-container), var(--md-surface));
+      border-radius: 22px;
+      padding: 16px;
+      border: 1px solid var(--md-divider);
+      box-shadow: var(--md-shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .announcement-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background-color: var(--md-primary);
+      color: var(--md-surface);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      width: fit-content;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    [data-theme="dark"] .announcement-badge {
+      color: #041e49;
+    }
+
+    .announcement-text {
+      font-size: 14px;
+      color: var(--md-text);
+      font-weight: 500;
+      white-space: pre-wrap;
+    }
+
+    .announcement-media {
+      width: 100%;
+      border-radius: 16px;
+      overflow: hidden;
+      background-color: var(--md-surface-2);
+      border: 1px solid var(--md-divider);
+    }
+
+    .announcement-media img,
+    .announcement-media video,
+    .announcement-media iframe {
+      width: 100%;
+      max-height: 240px;
+      object-fit: cover;
+      display: block;
+      border: none;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .form-group:last-child {
+      margin-bottom: 0;
+    }
+
+    .form-label {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--md-muted);
+      padding-left: 4px;
+    }
+
+    .md-input,
+    .md-select {
+      width: 100%;
+      height: 48px;
+      border-radius: 12px;
+      border: 1px solid var(--md-divider);
+      background-color: var(--md-surface-2);
+      color: var(--md-text);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      padding: 0 14px;
+      outline: none;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+      appearance: none;
+      -webkit-appearance: none;
+    }
+
+    .md-input:focus,
+    .md-select:focus {
+      border-color: var(--md-primary);
+      background-color: var(--md-surface);
+    }
+
+    .category-pills {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scrollbar-width: none;
+    }
+
+    .category-pills::-webkit-scrollbar {
+      display: none;
+    }
+
+    .cat-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background-color: var(--md-surface-3);
+      color: var(--md-text);
+      font-size: 13px;
+      font-weight: 500;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .cat-pill.active {
+      background-color: var(--md-primary-container);
+      color: var(--md-on-primary-container);
+      border-color: var(--md-primary);
+    }
+
+    .service-info-box {
+      background-color: var(--md-surface-2);
+      border: 1px solid var(--md-divider);
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 14px;
+      display: none;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .service-info-box.visible {
+      display: flex;
+      animation: fadeSlideUp 0.2s ease;
+    }
+
+    .price-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--md-divider);
+    }
+
+    .price-label {
+      font-size: 13px;
+      color: var(--md-muted);
+      font-weight: 500;
+    }
+
+    .price-value {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--md-primary);
+    }
+
+    .desc-label {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--md-muted);
+    }
+
+    .desc-text {
+      font-size: 13px;
+      color: var(--md-text);
+      line-height: 1.5;
+      white-space: pre-wrap;
+    }
+
+    .md-btn {
+      width: 100%;
+      height: 46px;
+      border-radius: 999px;
+      border: none;
+      font-family: var(--font-sans);
+      font-size: 15px;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+      transition: transform 0.15s ease, opacity 0.2s ease, box-shadow 0.2s ease;
+      text-decoration: none;
+    }
+
+    .md-btn:active {
+      transform: scale(0.98);
+    }
+
+    .md-btn-primary {
+      background-color: var(--md-primary);
+      color: #ffffff;
+    }
+
+    [data-theme="dark"] .md-btn-primary {
+      color: #041e49;
+    }
+
+    .md-btn-whatsapp {
+      background-color: var(--md-whatsapp);
+      color: var(--md-whatsapp-text);
+      box-shadow: 0 2px 8px rgba(20, 108, 46, 0.28);
+    }
+
+    .md-btn-tonal {
+      background-color: var(--md-surface-3);
+      color: var(--md-text);
+    }
+
+    .md-btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .qr-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      background-color: #ffffff;
+      border-radius: 20px;
+      border: 1px solid var(--md-divider);
+      margin: 10px 0 16px;
+    }
+
+    .qr-image {
+      width: 210px;
+      height: 210px;
+      object-fit: contain;
+      border-radius: 12px;
+      display: block;
+    }
+
+    .order-summary-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      background-color: var(--md-surface-2);
+      border-radius: 16px;
+      padding: 14px;
+      border: 1px solid var(--md-divider);
+      margin-bottom: 14px;
+    }
+
+    .summary-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      font-size: 13px;
+    }
+
+    .summary-key {
+      color: var(--md-muted);
+      flex-shrink: 0;
+    }
+
+    .summary-val {
+      color: var(--md-text);
+      font-weight: 500;
+      text-align: right;
+      word-break: break-word;
+    }
+
+    .summary-val.highlight {
+      color: var(--md-primary);
+      font-weight: 700;
+      font-size: 15px;
+    }
+
+    .setting-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--md-divider);
+    }
+
+    .setting-row:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .setting-info {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .setting-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background-color: var(--md-surface-3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--md-primary);
+    }
+
+    .setting-title {
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--md-text);
+    }
+
+    .setting-desc {
+      font-size: 12px;
+      color: var(--md-muted);
+    }
+
+    .md-switch {
+      position: relative;
+      display: inline-block;
+      width: 52px;
+      height: 30px;
+      flex-shrink: 0;
+    }
+
+    .md-switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .md-slider {
+      position: absolute;
+      cursor: pointer;
+      inset: 0;
+      background-color: var(--md-surface-3);
+      border: 2px solid var(--md-muted);
+      border-radius: 999px;
+      transition: 0.25s;
+    }
+
+    .md-slider::before {
+      position: absolute;
+      content: "";
+      height: 18px;
+      width: 18px;
+      left: 4px;
+      bottom: 4px;
+      background-color: var(--md-muted);
+      border-radius: 50%;
+      transition: 0.25s;
+    }
+
+    .md-switch input:checked + .md-slider {
+      background-color: var(--md-primary);
+      border-color: var(--md-primary);
+    }
+
+    .md-switch input:checked + .md-slider::before {
+      transform: translateX(22px);
+      background-color: #ffffff;
+    }
+
+    [data-theme="dark"] .md-switch input:checked + .md-slider::before {
+      background-color: #041e49;
+    }
+
+    .dev-profile {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .dev-avatar {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #0b57d0, #146c2e);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 480px;
+      background-color: var(--md-surface-2);
+      border-top: 1px solid var(--md-divider);
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      padding: 8px 12px calc(10px + env(safe-area-inset-bottom));
+      z-index: 50;
+    }
+
+    .nav-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      background: none;
+      border: none;
+      color: var(--md-muted);
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      flex: 1;
+      padding: 2px 0;
+    }
+
+    .nav-pill {
+      width: 56px;
+      height: 30px;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .nav-item.active .nav-pill {
+      background-color: var(--md-secondary-container);
+      color: var(--md-on-secondary-container);
+    }
+
+    .nav-item.active {
+      color: var(--md-text);
+      font-weight: 600;
+    }
+
+    .nav-item.active .material-symbols-rounded {
+      font-variation-settings: 'FILL' 1, 'wght' 600, 'GRAD' 0, 'opsz' 24;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(0, 0, 0, 0.45);
+      z-index: 100;
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      backdrop-filter: blur(2px);
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+      animation: fadeIn 0.2s ease;
+    }
+
+    .bottom-sheet {
+      width: 100%;
+      max-width: 480px;
+      background-color: var(--md-surface);
+      border-radius: 28px 28px 0 0;
+      padding: 12px 20px calc(24px + env(safe-area-inset-bottom));
+      box-shadow: var(--md-shadow-lg);
+      animation: slideUp 0.25s cubic-bezier(0.2, 0, 0, 1);
+      text-align: center;
+    }
+
+    .drag-handle {
+      width: 36px;
+      height: 4px;
+      background-color: var(--md-divider);
+      border-radius: 999px;
+      margin: 0 auto 16px;
+    }
+
+    .sheet-title {
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--md-text);
+      margin-bottom: 8px;
+    }
+
+    .sheet-message {
+      font-size: 14px;
+      color: var(--md-muted);
+      margin-bottom: 20px;
+      line-height: 1.5;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes slideUp {
+      from { transform: translateY(100%); }
+      to { transform: translateY(0); }
+    }
+
+    .toast {
+      position: fixed;
+      bottom: calc(96px + env(safe-area-inset-bottom));
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background-color: var(--md-text);
+      color: var(--md-surface);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 500;
+      box-shadow: var(--md-shadow-md);
+      z-index: 120;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      max-width: 90%;
+      text-align: center;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 36px 16px;
+      color: var(--md-muted);
+    }
+
+    .empty-state .material-symbols-rounded {
+      font-size: 44px;
+      margin-bottom: 10px;
+      opacity: 0.6;
+    }
+
+    .custom-select-trigger {
+      width: 100%;
+      height: 48px;
+      border-radius: 12px;
+      border: 1px solid var(--md-divider);
+      background-color: var(--md-surface-2);
+      color: var(--md-text);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      padding: 0 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      cursor: pointer;
+      text-align: left;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .custom-select-trigger:focus,
+    .custom-select-trigger.open {
+      border-color: var(--md-primary);
+      background-color: var(--md-surface);
+      outline: none;
+    }
+
+    .custom-select-trigger:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .custom-select-text {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      flex: 1;
+    }
+
+    .custom-select-text.placeholder {
+      color: var(--md-muted);
+    }
+
+    .picker-options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      max-height: 55dvh;
+      overflow-y: auto;
+      text-align: left;
+      margin-top: 8px;
+      padding-bottom: 6px;
+    }
+
+    .picker-option {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 13px 16px;
+      border-radius: 14px;
+      background-color: var(--md-surface-2);
+      border: 1px solid var(--md-divider);
+      color: var(--md-text);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      width: 100%;
+      text-align: left;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .picker-option:active {
+      transform: scale(0.99);
+    }
+
+    .picker-option.selected {
+      background-color: var(--md-primary-container);
+      color: var(--md-on-primary-container);
+      border-color: var(--md-primary);
+    }
+
+    .picker-radio {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      border: 2px solid var(--md-muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .picker-option.selected .picker-radio {
+      border-color: var(--md-primary);
+    }
+
+    .picker-option.selected .picker-radio::after {
+      content: "";
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background-color: var(--md-primary);
+    }
+
+    .picker-option-meta {
+      font-size: 12px;
+      color: var(--md-primary);
+      font-weight: 600;
+      margin-top: 2px;
+    }
+
+    .login-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background-color: var(--md-bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      transition: opacity 0.25s ease, visibility 0.25s ease;
+    }
+
+    .login-overlay.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .login-card {
+      width: 100%;
+      max-width: 400px;
+      background-color: var(--md-surface);
+      border-radius: 28px;
+      padding: 28px 22px;
+      border: 1px solid var(--md-divider);
+      box-shadow: var(--md-shadow-md);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      text-align: center;
+    }
+
+    .login-brand-logo {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--md-primary), #38bdf8);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 22px;
+      margin: 0 auto 4px;
+      overflow: hidden;
+      box-shadow: 0 4px 12px rgba(11, 87, 208, 0.25);
+    }
+
+    .login-error {
+      font-size: 13px;
+      color: var(--md-error);
+      background-color: var(--md-error-container);
+      padding: 10px 14px;
+      border-radius: 12px;
+      display: none;
+      text-align: left;
+    }
+
+    .login-error.show {
+      display: block;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Login Screen Overlay -->
+  <div id="loginOverlay" class="login-overlay">
+    <div class="login-card">
+      <div>
+        <div class="login-brand-logo">
+          <img
+            src="https://djesportsdata.carrd.co/assets/images/image02.jpg?v=a1f2251c"
+            alt="DJ SMM Logo"
+            onerror="this.parentElement.textContent='DJ'"
+          />
+        </div>
+        <h1 style="font-size: 22px; font-weight: 700; color: var(--md-text);">DJ SMM Login</h1>
+        <p style="font-size: 13px; color: var(--md-muted); margin-top: 4px;">
+          Enter your Login ID to continue
+        </p>
+      </div>
+
+      <div id="loginError" class="login-error"></div>
+
+      <div class="form-group" style="text-align: left; margin-bottom: 0;">
+        <label class="form-label" for="loginIdInput">Login ID</label>
+        <input
+          type="text"
+          id="loginIdInput"
+          class="md-input"
+          placeholder="Enter Login ID"
+          autocomplete="off"
+        />
+      </div>
+
+      <button type="button" id="loginBtn" class="md-btn md-btn-primary">
+        <span class="material-symbols-rounded">login</span>
+        Login
+      </button>
+
+      <div id="loginStatusText" style="font-size: 12px; color: var(--md-muted);">
+        Connecting to Google Sheet...
+      </div>
+    </div>
+  </div>
+
+  <div class="app-shell">
+    <!-- Floating Pill Top App Bar -->
+    <div class="top-bar-wrapper">
+      <header class="top-app-bar">
+        <div class="brand-group">
+          <div class="brand-logo">
+            <img
+              src="https://djesportsdata.carrd.co/assets/images/image02.jpg?v=a1f2251c"
+              alt="DJ SMM Logo"
+              onerror="this.parentElement.textContent='DJ'"
+            />
+          </div>
+          <div class="brand-title-wrap">
+            <span class="brand-title">DJ SMM</span>
+            <!-- Clean Material Symbol Verified Badge -->
+            <span class="material-symbols-rounded filled verified-badge" title="Verified" aria-label="Verified">verified</span>
+          </div>
+        </div>
+      </header>
+    </div>
+
+    <!-- Main Scrollable Content -->
+    <main class="main-content">
+
+      <!-- PAGE 1: HOME / NEW ORDER -->
+      <section id="page-home" class="page-section active">
+
+        <div class="sync-status" id="syncStatusBar">
+          <span class="status-dot loading" id="statusDot"></span>
+          <span id="statusText">Connecting to Google Sheet...</span>
+        </div>
+
+        <div class="md-card">
+          <div class="section-header">
+            <div>
+              <h2 class="section-title">
+                <span class="material-symbols-rounded" style="color: var(--md-primary);">rocket_launch</span>
+                New Order
+              </h2>
+              <p class="section-subtitle">Select category, service & enter your link</p>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Category</label>
+            <div class="category-pills" id="categoryPills"></div>
+            <button type="button" id="categoryTrigger" class="custom-select-trigger" style="margin-top: 4px;">
+              <span class="custom-select-text placeholder" id="categoryTriggerText">Loading categories...</span>
+              <span class="material-symbols-rounded" style="color: var(--md-muted);">expand_more</span>
+            </button>
+            <select id="categorySelect" class="md-select" style="display: none;">
+              <option value="">Loading categories...</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="serviceTrigger">Order Service</label>
+            <button type="button" id="serviceTrigger" class="custom-select-trigger" disabled>
+              <span class="custom-select-text placeholder" id="serviceTriggerText">First select a category</span>
+              <span class="material-symbols-rounded" style="color: var(--md-muted);">expand_more</span>
+            </button>
+            <select id="serviceSelect" class="md-select" style="display: none;" disabled>
+              <option value="">First select a category</option>
+            </select>
+          </div>
+
+          <div id="serviceInfoBox" class="service-info-box">
+            <div class="price-row">
+              <span class="price-label">Price</span>
+              <span class="price-value" id="displayPrice">₹0</span>
+            </div>
+            <div>
+              <div class="desc-label">Description</div>
+              <div class="desc-text" id="displayDesc">-</div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="orderLink">Link (Profile / Post / Reel URL)</label>
+            <input
+              type="url"
+              id="orderLink"
+              class="md-input"
+              placeholder="https://instagram.com/username"
+              autocomplete="off"
+            />
+          </div>
+
+          <button type="button" id="proceedOrderBtn" class="md-btn md-btn-primary">
+            <span class="material-symbols-rounded">shopping_bag</span>
+            Order Now
+          </button>
+        </div>
+      </section>
+
+      <!-- PAGE 2: PAYMENT & QR CODE CHECKOUT -->
+      <section id="page-payment" class="page-section">
+        <div class="md-card">
+          <div class="section-header">
+            <div>
+              <h2 class="section-title">
+                <span class="material-symbols-rounded" style="color: var(--md-primary);">qr_code_scanner</span>
+                Scan & Pay
+              </h2>
+              <p class="section-subtitle">Complete payment and enter UTR number</p>
+            </div>
+            <button type="button" class="tonal-chip-btn" id="backToOrderBtn">
+              <span class="material-symbols-rounded">arrow_back</span>
+              Edit
+            </button>
+          </div>
+
+          <div class="order-summary-grid">
+            <div class="summary-item">
+              <span class="summary-key">Category</span>
+              <span class="summary-val" id="payCategory">-</span>
+            </div>
+            <div class="summary-item">
+              <span class="summary-key">Order Service</span>
+              <span class="summary-val" id="payService">-</span>
+            </div>
+            <div class="summary-item">
+              <span class="summary-key">Price</span>
+              <span class="summary-val highlight" id="payPrice">-</span>
+            </div>
+            <div class="summary-item">
+              <span class="summary-key">Link</span>
+              <span class="summary-val highlight" id="payLink">-</span>
+            </div>
+          </div>
+
+          <div class="qr-container">
+            <img
+              id="qrCodeImg"
+              class="qr-image"
+              src="https://placehold.co/240x240/f0f4f9/0b57d0?text=QR+CODE"
+              alt="Payment QR Code"
+              onerror="this.src='https://placehold.co/240x240/f0f4f9/0b57d0?text=QR+Not+Found'"
+            />
+            <span style="font-size: 12px; color: #444746; margin-top: 8px; font-weight: 500;">
+              Scan using any UPI App (PhonePe, GPay, Paytm)
+            </span>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="utrInput">UTR / Transaction Reference Number (12 Digits)</label>
+            <input
+              type="text"
+              inputmode="numeric"
+              pattern="[0-9]*"
+              maxlength="12"
+              id="utrInput"
+              class="md-input"
+              placeholder="Enter 12-digit UTR number"
+              autocomplete="off"
+            />
+          </div>
+
+          <button type="button" id="buyWhatsAppBtn" class="md-btn md-btn-whatsapp">
+            <span class="material-symbols-rounded filled">chat</span>
+            Buy & Confirm on WhatsApp
+          </button>
+        </div>
+      </section>
+
+      <!-- PAGE 3: ANNOUNCEMENTS -->
+      <section id="page-announcements" class="page-section">
+        <div class="md-card">
+          <div class="section-header">
+            <div>
+              <h2 class="section-title">
+                <span class="material-symbols-rounded" style="color: var(--md-primary);">campaign</span>
+                Announcements
+              </h2>
+              <p class="section-subtitle">Latest updates, offers & notices</p>
+            </div>
+          </div>
+          <div id="announcementsList" style="display: flex; flex-direction: column; gap: 14px;">
+            <div class="empty-state">
+              <span class="material-symbols-rounded">notifications_off</span>
+              <p>No announcements right now.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PAGE 4: SETTINGS & DEVELOPER DETAILS -->
+      <section id="page-settings" class="page-section">
+        <div class="md-card">
+          <div class="section-header">
+            <h2 class="section-title">
+              <span class="material-symbols-rounded" style="color: var(--md-primary);">palette</span>
+              Settings
+            </h2>
+          </div>
+
+          <div class="setting-row">
+            <div class="setting-info">
+              <div class="setting-icon">
+                <span class="material-symbols-rounded">dark_mode</span>
+              </div>
+              <div>
+                <div class="setting-title">Dark Mode</div>
+                <div class="setting-desc">Switch between light & dark theme</div>
+              </div>
+            </div>
+            <label class="md-switch">
+              <input type="checkbox" id="darkModeSwitch" />
+              <span class="md-slider"></span>
+            </label>
+          </div>
+
+          <div class="setting-row">
+            <div class="setting-info">
+              <div class="setting-icon">
+                <span class="material-symbols-rounded">sync</span>
+              </div>
+              <div>
+                <div class="setting-title">Sync Data</div>
+                <div class="setting-desc">Refresh services & prices from sheet</div>
+              </div>
+            </div>
+            <button type="button" class="tonal-chip-btn" id="refreshSheetBtn" title="Sync Google Sheet">
+              <span class="material-symbols-rounded">sync</span>
+              <span>Sync</span>
+            </button>
+          </div>
+
+          <div class="setting-row">
+            <div class="setting-info">
+              <div class="setting-icon" style="color: var(--md-error);">
+                <span class="material-symbols-rounded">logout</span>
+              </div>
+              <div>
+                <div class="setting-title">Logout</div>
+                <div class="setting-desc" id="loggedInIdDisplay">Not logged in</div>
+              </div>
+            </div>
+            <button type="button" class="tonal-chip-btn" id="logoutBtn" style="color: var(--md-error);">
+              <span class="material-symbols-rounded">logout</span>
+              <span>Logout</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="md-card">
+          <div class="section-header">
+            <h2 class="section-title">
+              <span class="material-symbols-rounded" style="color: var(--md-primary);">code</span>
+              Developer Details
+            </h2>
+          </div>
+
+          <div class="dev-profile">
+            <div class="dev-avatar">DG</div>
+            <div>
+              <div style="font-size: 17px; font-weight: 700; color: var(--md-text);">Dr. G</div>
+              <div style="font-size: 13px; color: var(--md-muted);">App Developer & Support</div>
+              <div style="font-size: 14px; font-weight: 600; color: var(--md-primary); margin-top: 2px;">
+                +91 9034165729
+              </div>
+            </div>
+          </div>
+
+          <a
+            href="https://wa.me/919034165729?text=Hello%20Dr.%20G%2C%20I%20need%20help%20with%20DJ%20SMM."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="md-btn md-btn-whatsapp"
+          >
+            <span class="material-symbols-rounded filled">chat</span>
+            Chat with Dr. G on WhatsApp
+          </a>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Fixed Bottom Navigation Bar -->
+    <nav class="bottom-nav" aria-label="Bottom Navigation">
+      <button type="button" class="nav-item active" data-target="page-home">
+        <div class="nav-pill">
+          <span class="material-symbols-rounded">shopping_bag</span>
+        </div>
+        <span>Order</span>
+      </button>
+
+      <button type="button" class="nav-item" data-target="page-announcements">
+        <div class="nav-pill">
+          <span class="material-symbols-rounded">campaign</span>
+        </div>
+        <span>Updates</span>
+      </button>
+
+      <button type="button" class="nav-item" data-target="page-settings">
+        <div class="nav-pill">
+          <span class="material-symbols-rounded">settings</span>
+        </div>
+        <span>Settings</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Material 3 Bottom Sheet Alert Modal -->
+  <div class="modal-backdrop" id="messageModal">
+    <div class="bottom-sheet">
+      <div class="drag-handle"></div>
+      <div class="sheet-title" id="modalTitle">Notice</div>
+      <div class="sheet-message" id="modalMessage">Message details here.</div>
+      <button type="button" class="md-btn md-btn-primary" id="modalCloseBtn">Okay</button>
+    </div>
+  </div>
+
+  <!-- Inbuilt Material 3 Bottom Sheet Picker Modal -->
+  <div class="modal-backdrop" id="pickerModal">
+    <div class="bottom-sheet">
+      <div class="drag-handle"></div>
+      <div class="sheet-title" id="pickerTitle" style="text-align: left;">Select Option</div>
+      <div class="picker-options-list" id="pickerOptionsList"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast"></div>
+
+  <script>
+    /* ==========================================================================
+       CONFIGURATION
+       ========================================================================== */
+    const SHEET_ID = "1nMiCCEh4BPV2AqPzETIepSGn5al7FjQ4cRuEsOeva2A";
+    const SHEET_CSV_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv`;
+    const WHATSAPP_NUMBER = "919034165729";
+    const AUTO_LOGOUT_CHECK_INTERVAL_MS = 5000; // Check Google Sheet every 5 seconds
+
+    /* Application State */
+    const state = {
+      services: [],
+      categories: [],
+      qrCodeUrl: "",
+      announcements: [],
+      validLoginIds: [],
+      currentLoginId: "",
+      selectedCategory: "",
+      selectedService: null,
+      orderLink: "",
+      isCheckingLogin: false
+    };
+
+    const LOGIN_STORAGE_KEY = "dj_smm_login_id";
+    let loginMonitorTimer = null;
+
+    /* ==========================================================================
+       DOM ELEMENTS
+       ========================================================================== */
+    const els = {
+      html: document.documentElement,
+      loginOverlay: document.getElementById("loginOverlay"),
+      loginIdInput: document.getElementById("loginIdInput"),
+      loginBtn: document.getElementById("loginBtn"),
+      loginError: document.getElementById("loginError"),
+      loginStatusText: document.getElementById("loginStatusText"),
+      logoutBtn: document.getElementById("logoutBtn"),
+      loggedInIdDisplay: document.getElementById("loggedInIdDisplay"),
+      darkModeSwitch: document.getElementById("darkModeSwitch"),
+      refreshSheetBtn: document.getElementById("refreshSheetBtn"),
+      statusDot: document.getElementById("statusDot"),
+      statusText: document.getElementById("statusText"),
+      announcementsList: document.getElementById("announcementsList"),
+      categoryPills: document.getElementById("categoryPills"),
+      categorySelect: document.getElementById("categorySelect"),
+      categoryTrigger: document.getElementById("categoryTrigger"),
+      categoryTriggerText: document.getElementById("categoryTriggerText"),
+      serviceSelect: document.getElementById("serviceSelect"),
+      serviceTrigger: document.getElementById("serviceTrigger"),
+      serviceTriggerText: document.getElementById("serviceTriggerText"),
+      pickerModal: document.getElementById("pickerModal"),
+      pickerTitle: document.getElementById("pickerTitle"),
+      pickerOptionsList: document.getElementById("pickerOptionsList"),
+      serviceInfoBox: document.getElementById("serviceInfoBox"),
+      displayPrice: document.getElementById("displayPrice"),
+      displayDesc: document.getElementById("displayDesc"),
+      orderLink: document.getElementById("orderLink"),
+      proceedOrderBtn: document.getElementById("proceedOrderBtn"),
+      backToOrderBtn: document.getElementById("backToOrderBtn"),
+      payCategory: document.getElementById("payCategory"),
+      payService: document.getElementById("payService"),
+      payPrice: document.getElementById("payPrice"),
+      payLink: document.getElementById("payLink"),
+      qrCodeImg: document.getElementById("qrCodeImg"),
+      utrInput: document.getElementById("utrInput"),
+      buyWhatsAppBtn: document.getElementById("buyWhatsAppBtn"),
+      navItems: document.querySelectorAll(".nav-item"),
+      pages: document.querySelectorAll(".page-section"),
+      modal: document.getElementById("messageModal"),
+      modalTitle: document.getElementById("modalTitle"),
+      modalMessage: document.getElementById("modalMessage"),
+      modalCloseBtn: document.getElementById("modalCloseBtn"),
+      toast: document.getElementById("toast")
+    };
+
+    /* ==========================================================================
+       UTILITIES: MODAL, TOAST & THEME
+       ========================================================================== */
+    function showModal(title, message) {
+      els.modalTitle.textContent = title;
+      els.modalMessage.textContent = message;
+      els.modal.classList.add("open");
+    }
+
+    function hideModal() {
+      els.modal.classList.remove("open");
+    }
+
+    function showToast(text) {
+      els.toast.textContent = text;
+      els.toast.classList.add("show");
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        els.toast.classList.remove("show");
+      }, 2400);
+    }
+
+    function applyTheme(theme) {
+      els.html.setAttribute("data-theme", theme);
+      const isDark = theme === "dark";
+      els.darkModeSwitch.checked = isDark;
+      try {
+        localStorage.setItem("dj_smm_theme", theme);
+      } catch (e) {}
+    }
+
+    function initTheme() {
+      let saved = "light";
+      try {
+        saved = localStorage.getItem("dj_smm_theme") || "light";
+      } catch (e) {}
+      applyTheme(saved);
+    }
+
+    function navigateTo(pageId) {
+      els.pages.forEach((p) => p.classList.remove("active"));
+      const target = document.getElementById(pageId);
+      if (target) target.classList.add("active");
+
+      els.navItems.forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.target === pageId);
+      });
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    /* ==========================================================================
+       CSV PARSER
+       ========================================================================== */
+    function parseCSV(text) {
+      const rows = [];
+      let row = [];
+      let cur = "";
+      let inQuotes = false;
+
+      for (let i = 0; i < text.length; i++) {
+        const ch = text[i];
+        const next = text[i + 1];
+
+        if (ch === '"' && inQuotes && next === '"') {
+          cur += '"';
+          i++;
+        } else if (ch === '"') {
+          inQuotes = !inQuotes;
+        } else if (ch === "," && !inQuotes) {
+          row.push(cur.trim());
+          cur = "";
+        } else if ((ch === "\n" || ch === "\r") && !inQuotes) {
+          if (ch === "\r" && next === "\n") i++;
+          row.push(cur.trim());
+          if (row.some((cell) => cell !== "")) rows.push(row);
+          row = [];
+          cur = "";
+        } else {
+          cur += ch;
+        }
+      }
+      if (cur || row.length) {
+        row.push(cur.trim());
+        if (row.some((cell) => cell !== "")) rows.push(row);
+      }
+      return rows;
+    }
+
+    function findCol(headers, keywords) {
+      return headers.findIndex((h) => {
+        const clean = h.toLowerCase().replace(/[^a-z0-9]/g, "");
+        return keywords.some((k) => clean.includes(k));
+      });
+    }
+
+    function renderMediaHTML(url) {
+      if (!url) return "";
+      const lower = url.toLowerCase();
+      if (lower.match(/\.(mp4|webm|ogg)(\?.*)?$/)) {
+        return `<div class="announcement-media"><video controls playsinline src="${escapeAttr(url)}"></video></div>`;
+      }
+      if (lower.includes("youtube.com/watch") || lower.includes("youtu.be/")) {
+        let vid = "";
+        try {
+          if (lower.includes("youtu.be/")) vid = url.split("youtu.be/")[1].split(/[?&]/)[0];
+          else vid = new URL(url).searchParams.get("v") || "";
+        } catch (e) {}
+        if (vid) {
+          return `<div class="announcement-media"><iframe height="200" src="https://www.youtube.com/embed/${escapeAttr(vid)}" allowfullscreen></iframe></div>`;
+        }
+      }
+      if (lower.startsWith("http")) {
+        return `<div class="announcement-media"><img src="${escapeAttr(url)}" alt="Announcement Media" onerror="this.parentElement.style.display='none'" /></div>`;
+      }
+      return "";
+    }
+
+    function escapeHTML(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function escapeAttr(str) {
+      return escapeHTML(str).replace(/'/g, "&#39;");
+    }
+
+    /* ==========================================================================
+       FETCH & PROCESS GOOGLE SHEET DATA
+       ========================================================================== */
+    async function loadSheetData() {
+      els.statusDot.classList.add("loading");
+      els.statusText.textContent = "Syncing latest services from Google Sheet...";
+
+      try {
+        const res = await fetch(`${SHEET_CSV_URL}&t=${Date.now()}`, { cache: "no-store" });
+        if (!res.ok) throw new Error("Unable to fetch sheet");
+        const csvText = await res.text();
+        const rows = parseCSV(csvText);
+
+        if (rows.length < 2) throw new Error("Sheet is empty");
+
+        const headers = rows[0];
+        const colCat = findCol(headers, ["category", "cat"]);
+        const colSrv = findCol(headers, ["orderservice", "service", "pack"]);
+        const colPrice = findCol(headers, ["price", "rate", "amount"]);
+        const colDesc = findCol(headers, ["description", "desc", "details"]);
+        const colQR = findCol(headers, ["qrcode", "qr"]);
+        const colAnn = findCol(headers, ["announcement", "notice", "update"]);
+        const colAnnMedia = findCol(headers, ["announcementimage", "announcementvideo", "media", "image", "video"]);
+        const colAnnLink = findCol(headers, ["announcementlink", "link", "url"]);
+        const colLogin = findCol(headers, ["loginid", "login", "userid", "password", "accessid"]);
+
+        const services = [];
+        const categorySet = new Set();
+        const announcements = [];
+        const loginIdSet = new Set();
+        let qrUrl = "";
+
+        for (let i = 1; i < rows.length; i++) {
+          const r = rows[i];
+          const category = colCat >= 0 ? (r[colCat] || "").trim() : "";
+          const service = colSrv >= 0 ? (r[colSrv] || "").trim() : "";
+          const price = colPrice >= 0 ? (r[colPrice] || "").trim() : "";
+          const description = colDesc >= 0 ? (r[colDesc] || "").trim() : "";
+          const qrCell = colQR >= 0 ? (r[colQR] || "").trim() : "";
+          const annText = colAnn >= 0 ? (r[colAnn] || "").trim() : "";
+          const annMedia = colAnnMedia >= 0 ? (r[colAnnMedia] || "").trim() : "";
+          const annLink = colAnnLink >= 0 ? (r[colAnnLink] || "").trim() : "";
+          const loginCell = colLogin >= 0 ? (r[colLogin] || "").trim() : "";
+
+          if (loginCell) {
+            loginIdSet.add(loginCell);
+          }
+
+          if (category && service) {
+            categorySet.add(category);
+            services.push({ category, service, price: price || "0", description });
+          }
+
+          if (!qrUrl && qrCell && qrCell.startsWith("http")) {
+            qrUrl = qrCell;
+          }
+
+          if (annText || annMedia || annLink) {
+            announcements.push({ text: annText, media: annMedia, link: annLink });
+          }
+        }
+
+        state.services = services;
+        state.categories = Array.from(categorySet);
+        state.qrCodeUrl = qrUrl;
+        state.announcements = announcements;
+        state.validLoginIds = Array.from(loginIdSet);
+
+        checkAutoLogout();
+
+        renderCategories();
+        renderAnnouncements();
+        updateQRImage();
+
+        els.statusDot.classList.remove("loading");
+        els.statusText.textContent = `Live • ${services.length} services loaded`;
+        if (els.loginStatusText) {
+          els.loginStatusText.textContent = "Ready • Verified with Founder";
+        }
+      } catch (err) {
+        console.error(err);
+        els.statusDot.classList.remove("loading");
+        els.statusText.textContent = "Offline or sheet access restricted. Tap Sync.";
+        if (els.loginStatusText) {
+          els.loginStatusText.textContent = "Unable to connect to Google Sheet.";
+        }
+        showToast("Could not sync Google Sheet. Check sheet sharing.");
+      }
+    }
+
+    /* ==========================================================================
+       REAL-TIME BACKGROUND LOGIN ID CHECK (AUTO LOGOUT)
+       ========================================================================== */
+    async function verifyLoginIdSilently() {
+      if (state.isCheckingLogin) return;
+      let savedId = "";
+      try {
+        savedId = localStorage.getItem(LOGIN_STORAGE_KEY) || "";
+      } catch (e) {}
+
+      // Only run silent check if a user is currently logged in
+      if (!savedId) return;
+
+      state.isCheckingLogin = true;
+      try {
+        const res = await fetch(`${SHEET_CSV_URL}&t=${Date.now()}`, { cache: "no-store" });
+        if (!res.ok) return;
+        const csvText = await res.text();
+        const rows = parseCSV(csvText);
+        if (rows.length < 2) return;
+
+        const headers = rows[0];
+        const colLogin = findCol(headers, ["loginid", "login", "userid", "password", "accessid"]);
+        if (colLogin < 0) return;
+
+        const loginIdSet = new Set();
+        for (let i = 1; i < rows.length; i++) {
+          const loginCell = (rows[i][colLogin] || "").trim();
+          if (loginCell) loginIdSet.add(loginCell);
+        }
+
+        state.validLoginIds = Array.from(loginIdSet);
+        checkAutoLogout();
+      } catch (err) {
+        // Ignore silent network glitches so user isn't kicked out offline
+      } finally {
+        state.isCheckingLogin = false;
+      }
+    }
+
+    function startLoginMonitor() {
+      if (loginMonitorTimer) clearInterval(loginMonitorTimer);
+      loginMonitorTimer = setInterval(() => {
+        if (!document.hidden) {
+          verifyLoginIdSilently();
+        }
+      }, AUTO_LOGOUT_CHECK_INTERVAL_MS);
+    }
+
+    /* ==========================================================================
+       LOGIN & AUTO-LOGOUT SYSTEM
+       ========================================================================== */
+    function showLoginScreen(errorMsg) {
+      els.loginOverlay.classList.remove("hidden");
+      if (errorMsg) {
+        els.loginError.textContent = errorMsg;
+        els.loginError.classList.add("show");
+      } else {
+        els.loginError.classList.remove("show");
+      }
+      if (els.loggedInIdDisplay) {
+        els.loggedInIdDisplay.textContent = "Not logged in";
+      }
+    }
+
+    function hideLoginScreen() {
+      els.loginOverlay.classList.add("hidden");
+      els.loginError.classList.remove("show");
+      if (els.loggedInIdDisplay) {
+        els.loggedInIdDisplay.textContent = `ID: ${state.currentLoginId}`;
+      }
+    }
+
+    function checkAutoLogout() {
+      let savedId = "";
+      try {
+        savedId = localStorage.getItem(LOGIN_STORAGE_KEY) || "";
+      } catch (e) {}
+
+      if (!savedId) {
+        state.currentLoginId = "";
+        showLoginScreen();
+        return;
+      }
+
+      if (state.validLoginIds.length > 0 && state.validLoginIds.includes(savedId)) {
+        state.currentLoginId = savedId;
+        hideLoginScreen();
+      } else {
+        // Login ID was removed or changed in Google Sheet -> Auto Logout immediately
+        state.currentLoginId = "";
+        try {
+          localStorage.removeItem(LOGIN_STORAGE_KEY);
+        } catch (e) {}
+        navigateTo("page-home");
+        showLoginScreen("Your Login ID was changed or removed. Please login again.");
+        showToast("Session expired. Logged out automatically.");
+      }
+    }
+
+    function handleLogin() {
+      const enteredId = els.loginIdInput.value.trim();
+      if (!enteredId) {
+        showLoginScreen("Please enter your Login ID.");
+        return;
+      }
+      if (state.validLoginIds.length === 0) {
+        showLoginScreen("No Login ID found in Google Sheet. Please wait for sync.");
+        return;
+      }
+      if (state.validLoginIds.includes(enteredId)) {
+        state.currentLoginId = enteredId;
+        try {
+          localStorage.setItem(LOGIN_STORAGE_KEY, enteredId);
+        } catch (e) {}
+        els.loginIdInput.value = "";
+        hideLoginScreen();
+        showToast("Login successful!");
+      } else {
+        showLoginScreen("Invalid Login ID. Please check and try again.");
+      }
+    }
+
+    function handleLogout() {
+      state.currentLoginId = "";
+      try {
+        localStorage.removeItem(LOGIN_STORAGE_KEY);
+      } catch (e) {}
+      navigateTo("page-home");
+      showLoginScreen();
+      showToast("Logged out successfully.");
+    }
+
+    function updateQRImage() {
+      if (state.qrCodeUrl) {
+        els.qrCodeImg.src = state.qrCodeUrl;
+      } else {
+        els.qrCodeImg.src = "https://placehold.co/240x240/f0f4f9/0b57d0?text=Set+QR+in+Sheet";
+      }
+    }
+
+    /* ==========================================================================
+       RENDER UI
+       ========================================================================== */
+    function renderCategories() {
+      els.categorySelect.innerHTML = `<option value="">-- Select Category --</option>`;
+      els.categoryPills.innerHTML = "";
+
+      if (state.categories.length === 0) {
+        els.categorySelect.innerHTML = `<option value="">No categories found</option>`;
+        els.categoryTriggerText.textContent = "No categories found";
+        els.categoryTriggerText.classList.add("placeholder");
+        return;
+      }
+
+      if (!state.selectedCategory) {
+        els.categoryTriggerText.textContent = "-- Select Category --";
+        els.categoryTriggerText.classList.add("placeholder");
+      }
+
+      state.categories.forEach((cat) => {
+        const opt = document.createElement("option");
+        opt.value = cat;
+        opt.textContent = cat;
+        els.categorySelect.appendChild(opt);
+
+        const pill = document.createElement("button");
+        pill.type = "button";
+        pill.className = "cat-pill";
+        pill.textContent = cat;
+        pill.addEventListener("click", () => selectCategory(cat));
+        els.categoryPills.appendChild(pill);
+      });
+    }
+
+    function selectCategory(cat) {
+      state.selectedCategory = cat;
+      state.selectedService = null;
+      els.categorySelect.value = cat;
+      els.serviceInfoBox.classList.remove("visible");
+
+      if (cat) {
+        els.categoryTriggerText.textContent = cat;
+        els.categoryTriggerText.classList.remove("placeholder");
+      } else {
+        els.categoryTriggerText.textContent = "-- Select Category --";
+        els.categoryTriggerText.classList.add("placeholder");
+      }
+
+      document.querySelectorAll(".cat-pill").forEach((p) => {
+        p.classList.toggle("active", p.textContent === cat);
+      });
+
+      const filtered = state.services.filter((s) => s.category === cat);
+      els.serviceSelect.innerHTML = `<option value="">-- Select Order Service --</option>`;
+
+      if (filtered.length > 0) {
+        els.serviceSelect.disabled = false;
+        els.serviceTrigger.disabled = false;
+        els.serviceTriggerText.textContent = "-- Select Order Service --";
+        els.serviceTriggerText.classList.add("placeholder");
+        filtered.forEach((s, idx) => {
+          const opt = document.createElement("option");
+          opt.value = String(idx);
+          opt.textContent = `${s.service} — ${formatPrice(s.price)}`;
+          els.serviceSelect.appendChild(opt);
+        });
+      } else {
+        els.serviceSelect.disabled = true;
+        els.serviceTrigger.disabled = true;
+        els.serviceSelect.innerHTML = `<option value="">No services in this category</option>`;
+        els.serviceTriggerText.textContent = cat ? "No services in this category" : "First select a category";
+        els.serviceTriggerText.classList.add("placeholder");
+      }
+    }
+
+    function openPicker(title, options, currentVal, onSelect) {
+      els.pickerTitle.textContent = title;
+      els.pickerOptionsList.innerHTML = "";
+
+      options.forEach((opt) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        const isSelected = String(opt.value) === String(currentVal);
+        btn.className = `picker-option${isSelected ? " selected" : ""}`;
+        btn.innerHTML = `
+          <div style="min-width: 0; flex: 1;">
+            <div style="font-weight: 500;">${escapeHTML(opt.label)}</div>
+            ${opt.meta ? `<div class="picker-option-meta">${escapeHTML(opt.meta)}</div>` : ""}
+          </div>
+          <span class="picker-radio"></span>
+        `;
+        btn.addEventListener("click", () => {
+          els.pickerModal.classList.remove("open");
+          onSelect(opt.value);
+        });
+        els.pickerOptionsList.appendChild(btn);
+      });
+
+      els.pickerModal.classList.add("open");
+    }
+
+    function formatPrice(val) {
+      const clean = String(val || "").trim();
+      if (!clean) return "₹0";
+      return clean.includes("₹") || clean.toLowerCase().includes("rs") ? clean : `₹${clean}`;
+    }
+
+    function renderAnnouncementCard(item) {
+      const mediaHTML = item.media ? renderMediaHTML(item.media) : "";
+      const textHTML = item.text ? `<div class="announcement-text">${escapeHTML(item.text)}</div>` : "";
+      const linkHTML =
+        item.link && item.link.startsWith("http")
+          ? `<a href="${escapeAttr(item.link)}" target="_blank" rel="noopener noreferrer" class="md-btn md-btn-tonal" style="height: 38px; font-size: 13px;">
+               <span class="material-symbols-rounded" style="font-size: 18px;">open_in_new</span>
+               Open Link
+             </a>`
+          : "";
+
+      return `
+        <div class="announcement-card">
+          <span class="announcement-badge">
+            <span class="material-symbols-rounded" style="font-size: 14px;">campaign</span>
+            Announcement
+          </span>
+          ${textHTML}
+          ${mediaHTML}
+          ${linkHTML}
+        </div>
+      `;
+    }
+
+    function renderAnnouncements() {
+      if (state.announcements.length === 0) {
+        els.announcementsList.innerHTML = `
+          <div class="empty-state">
+            <span class="material-symbols-rounded">notifications_off</span>
+            <p>No announcements right now.</p>
+          </div>
+        `;
+        return;
+      }
+
+      // Show announcements only in the Updates tab
+      els.announcementsList.innerHTML = state.announcements.map(renderAnnouncementCard).join("");
+    }
+
+    /* ==========================================================================
+       EVENT LISTENERS
+       ========================================================================== */
+    els.categoryTrigger.addEventListener("click", () => {
+      if (state.categories.length === 0) {
+        showModal("No Categories", "Please wait for Google Sheet to sync or tap Sync.");
+        return;
+      }
+      const opts = state.categories.map((cat) => ({ value: cat, label: cat }));
+      openPicker("Select Category", opts, state.selectedCategory, (val) => {
+        selectCategory(val);
+      });
+    });
+
+    els.serviceTrigger.addEventListener("click", () => {
+      if (!state.selectedCategory) return;
+      const filtered = state.services.filter((s) => s.category === state.selectedCategory);
+      const opts = filtered.map((s, idx) => ({
+        value: String(idx),
+        label: s.service,
+        meta: formatPrice(s.price)
+      }));
+      const currentIdx = state.selectedService
+        ? String(filtered.indexOf(state.selectedService))
+        : "";
+      openPicker("Select Order Service", opts, currentIdx, (val) => {
+        els.serviceSelect.value = val;
+        els.serviceSelect.dispatchEvent(new Event("change"));
+      });
+    });
+
+    els.pickerModal.addEventListener("click", (e) => {
+      if (e.target === els.pickerModal) els.pickerModal.classList.remove("open");
+    });
+
+    els.categorySelect.addEventListener("change", (e) => {
+      selectCategory(e.target.value);
+    });
+
+    els.serviceSelect.addEventListener("change", (e) => {
+      const idx = e.target.value;
+      if (idx === "") {
+        state.selectedService = null;
+        els.serviceInfoBox.classList.remove("visible");
+        els.serviceTriggerText.textContent = "-- Select Order Service --";
+        els.serviceTriggerText.classList.add("placeholder");
+        return;
+      }
+      const filtered = state.services.filter((s) => s.category === state.selectedCategory);
+      const srv = filtered[Number(idx)];
+      if (srv) {
+        state.selectedService = srv;
+        els.serviceTriggerText.textContent = `${srv.service} — ${formatPrice(srv.price)}`;
+        els.serviceTriggerText.classList.remove("placeholder");
+        els.displayPrice.textContent = formatPrice(srv.price);
+        els.displayDesc.textContent = srv.description || "No description provided.";
+        els.serviceInfoBox.classList.add("visible");
+      }
+    });
+
+    els.proceedOrderBtn.addEventListener("click", () => {
+      if (!state.selectedCategory) {
+        showModal("Select Category", "Please choose a category (e.g. Instagram) first.");
+        return;
+      }
+      if (!state.selectedService) {
+        showModal("Select Service", "Please select an Order Service pack to continue.");
+        return;
+      }
+      const link = els.orderLink.value.trim();
+      if (!link) {
+        showModal("Link Required", "Please paste the target link (profile, post, or reel URL).");
+        els.orderLink.focus();
+        return;
+      }
+      state.orderLink = link;
+
+      els.payCategory.textContent = state.selectedCategory;
+      els.payService.textContent = state.selectedService.service;
+      els.payPrice.textContent = formatPrice(state.selectedService.price);
+      els.payLink.textContent = state.orderLink;
+      updateQRImage();
+
+      navigateTo("page-payment");
+    });
+
+    els.backToOrderBtn.addEventListener("click", () => {
+      navigateTo("page-home");
+    });
+
+    els.utrInput.addEventListener("input", (e) => {
+      e.target.value = e.target.value.replace(/\D/g, "").slice(0, 12);
+    });
+
+    els.buyWhatsAppBtn.addEventListener("click", () => {
+      const utr = els.utrInput.value.replace(/\D/g, "");
+      if (!utr) {
+        showModal("UTR Required", "Please enter your 12-digit payment UTR number before confirming.");
+        els.utrInput.focus();
+        return;
+      }
+      if (utr.length !== 12) {
+        showModal("Invalid UTR Number", "UTR number must be exactly 12 digits.");
+        els.utrInput.focus();
+        return;
+      }
+      if (!state.selectedService) {
+        showModal("Order Missing", "Please select a service first.");
+        navigateTo("page-home");
+        return;
+      }
+
+      const message = [
+        `*NEW ORDER — DJ SMM*`,
+        ``,
+        `📂 *Category:* ${state.selectedCategory}`,
+        `📦 *Order Service:* ${state.selectedService.service}`,
+        `💰 *PRICE:* *${formatPrice(state.selectedService.price)}*`,
+        `🔗 *LINK:* *${state.orderLink}*`,
+        `🧾 *UTR:* *${utr}*`,
+        ``,
+        `Please process my order. Thank you!`
+      ].join("\n");
+
+      const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+      window.open(waUrl, "_blank", "noopener,noreferrer");
+      showToast("Opening WhatsApp with your order details...");
+    });
+
+    els.navItems.forEach((btn) => {
+      btn.addEventListener("click", () => navigateTo(btn.dataset.target));
+    });
+
+    els.darkModeSwitch.addEventListener("change", (e) => {
+      applyTheme(e.target.checked ? "dark" : "light");
+    });
+
+    els.refreshSheetBtn.addEventListener("click", () => {
+      loadSheetData();
+      showToast("Syncing Google Sheet...");
+    });
+
+    els.loginBtn.addEventListener("click", handleLogin);
+    els.loginIdInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") handleLogin();
+    });
+    els.logoutBtn.addEventListener("click", handleLogout);
+
+    els.modalCloseBtn.addEventListener("click", hideModal);
+    els.modal.addEventListener("click", (e) => {
+      if (e.target === els.modal) hideModal();
+    });
+
+    /* Instant check when user switches back to this tab/app */
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden) verifyLoginIdSilently();
+    });
+    window.addEventListener("focus", verifyLoginIdSilently);
+
+    /* Initialize App */
+    initTheme();
+    loadSheetData();
+    startLoginMonitor();
+  </script>
+</body>
+</html>
