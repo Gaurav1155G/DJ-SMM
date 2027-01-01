@@ -2057,6 +2057,13 @@
       const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
       window.open(waUrl, "_blank", "noopener,noreferrer");
       showToast("Opening WhatsApp with your order details...");
+
+      // Reset order form and navigate back to Home page automatically
+      els.utrInput.value = "";
+      els.orderLink.value = "";
+      state.orderLink = "";
+      selectCategory("");
+      navigateTo("page-home");
     });
 
     els.navItems.forEach((btn) => {
